@@ -1,0 +1,9 @@
+{
+  "ROUTER_URL": "<url>",
+  "ROUTER_DRIVE_ROOT": "<drive_root>",
+  "ROUTER_DRIVE_TO_ROUTER": "<drive_to_router>",
+  "ROUTER_DRIVE_FROM_ROUTER": "<drive_from_router>",
+  "ROUTER_DRIVE_LAST": "<drive_last>",
+  "ROUTER_TIME_ZONE": "<time_zone>",
+  "ROUTER_OWNER": "<owner>"
+}

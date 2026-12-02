@@ -1,0 +1,27 @@
+services:
+  router:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${ROUTER_BIND:?set ROUTER_BIND to the address to publish on}:${ROUTER_PORT:-8000}:8000"  # the tailnet address only
+    volumes:
+      - router-data:/data
+    environment:
+      ROUTER_DRIVE_SA_JSON: ${ROUTER_DRIVE_SA_JSON}
+      ROUTER_BRIDGE_TOKEN: ${ROUTER_BRIDGE_TOKEN}
+      ROUTER_TELEGRAM_BOT_TOKEN: ${ROUTER_TELEGRAM_BOT_TOKEN}
+      ROUTER_TELEGRAM_CHAT_ID: ${ROUTER_TELEGRAM_CHAT_ID:-}
+      ROUTER_TELEGRAM_GROUP_ID: ${ROUTER_TELEGRAM_GROUP_ID:-}
+      ROUTER_GOOGLE_OAUTH_CLIENT: ${ROUTER_GOOGLE_OAUTH_CLIENT:-}
+      ROUTER_GOOGLE_DEVICE_CLIENT: ${ROUTER_GOOGLE_DEVICE_CLIENT:-}
+      ROUTER_DRIVE_BACKFILL_FROM: ${ROUTER_DRIVE_BACKFILL_FROM:-}
+      # the owner's settings; empty ones fall back to app/private.json
+      ROUTER_DRIVE_ROOT: ${ROUTER_DRIVE_ROOT:-}
+      ROUTER_DRIVE_TO_ROUTER: ${ROUTER_DRIVE_TO_ROUTER:-}
+      ROUTER_DRIVE_FROM_ROUTER: ${ROUTER_DRIVE_FROM_ROUTER:-}
+      ROUTER_DRIVE_LAST: ${ROUTER_DRIVE_LAST:-}
+      ROUTER_TIME_ZONE: ${ROUTER_TIME_ZONE:-}
+      ROUTER_OWNER: ${ROUTER_OWNER:-}
+
+volumes:
+  router-data:
